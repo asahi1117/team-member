@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ja">
+    <head>
+    <meta charset="UTF-8">
+    <title>チームメンバー一覧</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    </head>
+    <body class="bg-blue-400 p-8"> 
+<div class="flex gap-2 mb-6">
+    <button onclick="renderMembers('全員')" class="bg-white px-3 py-1 rounded shadow text-sm">全員</button>
+    <button onclick="renderMembers('大統領')" class="bg-white px-3 py-1 rounded shadow text-sm">大統領</button>
+    <button onclick="renderMembers('歌手')" class="bg-white px-3 py-1 rounded shadow text-sm">歌手</button>
+    <button onclick="renderMembers('物理学者')" class="bg-white px-3 py-1 rounded shadow text-sm">物理学者</button>
+    <button onclick="renderMembers('探偵')" class="bg-white px-3 py-1 rounded shadow text-sm">探偵</button>
+    <button onclick="renderMembers('空手')" class="bg-white px-3 py-1 rounded shadow text-sm">空手</button>
+</div>
+<div id="memberList" class="grid gap-4"></div>
+
+<script>
+    const members = [
+    { name: "デイジー・トランプ", role: "大統領", comment: "世界を揺るがす権力を持っています" },
+    { name: "福海雅治", role: "歌手", comment: "特徴的な歌い方で、音楽に情熱を注いでいます" },
+    { name: "アッカンベー・シュタイン", role: "物理学者", comment: "私が世界一の頭脳を持っています" },
+    { name: "工藤 真実", role: "探偵", comment: "東の大学生探偵です" },
+    { name: "京極 真実", role: "空手", comment: "空手の世界王者です" }
+    ];
+
+    const memberList = document.getElementById("memberList");
+
+    function createCard(member) {
+    const card = document.createElement("div");
+    card.className = "bg-white rounded-lg shadow p-4";
+
+    const nameEl = document.createElement("h2");
+    nameEl.className = "text-lg font-bold";
+    nameEl.textContent = member.name;
+
+    const roleEl = document.createElement("p");
+    roleEl.className = "text-blue-600 text-sm";
+    roleEl.textContent = member.role;
+
+    const commentEl = document.createElement("p");
+    commentEl.className = "text-gray-600 mt-2";
+    commentEl.textContent = member.comment;
+
+    card.appendChild(nameEl);
+    card.appendChild(roleEl);
+    card.appendChild(commentEl);
+
+    return card;
+    }
+
+    function renderMembers(role) {
+    const filtered = role === "全員"
+        ? members
+        : members.filter((m) => m.role === role);
+
+    memberList.innerHTML = ""; 
+
+    filtered.forEach((member) => {
+        memberList.appendChild(createCard(member));
+    });
+    }
+
+    renderMembers("全員"); 
+</script>
+    </body>
+</html>
